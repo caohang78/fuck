@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我喜欢这里！</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+KuaiLe&display=swap');
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background: #121212;
+  background-image: radial-gradient(circle at 20% 20%, #200a1a 0%, #121212 60%);
+  color: #e0e0e0;
+  font-family: 'Noto Serif SC', serif;
+  line-height: 2;
+  text-align: center;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  
+  /* 轻微不安晃动 */
+  animation: unsettle 0.25s infinite alternate;
+}
+
+/* 不安动效 */
+@keyframes unsettle {
+  0% { transform: translate(0px, 0px); }
+  50% { transform: translate(0.5px, 0.5px); }
+  100% { transform: translate(-0.5px, -0.5px); }
+}
+
+/* 顶部警告条 */
+.warning-bar {
+  background: #220c1b;
+  color: #ffdd57;
+  padding: 10px 0;
+  font-size:14px;
+  font-weight:bold;
+  border-bottom: 2px solid #ff69b4;
+  text-shadow: 0 0 6px #000;
+}
+
+/* 顶部滚动条 */
+.top-marquee {
+  background: #1a0714;
+  color: #ff69b4;
+  padding: 8px 0;
+  font-size:13px;
+  white-space: nowrap;
+  overflow: hidden;
+  position:relative;
+  border-bottom:1px solid #ff69b4;
+}
+.top-marquee span {
+  display:inline-block;
+  animation: scroll 18s linear infinite;
+}
+@keyframes scroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* 标题 */
+h1 {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  color: #ff69b4;
+  font-size: 42px;
+  margin: 50px 0 30px;
+  text-shadow: 0 0 12px #ff69b4, 0 0 24px #ff1493;
+  animation: titleGlow 1.6s infinite alternate;
+}
+@keyframes titleGlow {
+  0% { opacity: 1; text-shadow: 0 0 10px #ff69b4; }
+  100% { opacity: 0.85; text-shadow: 0 0 25px #ff69b4; }
+}
+
+/* 副标题氛围 */
+.sub-text {
+  color:#ccc;
+  font-size:15px;
+  opacity:0.8;
+  margin-bottom:40px;
+}
+
+/* 按钮链接 */
+.link-btn {
+  max-width: 680px;
+  margin: 0 auto 50px;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.link-btn a {
+  background: #1a0915;
+  border: 1px solid #ff69b4;
+  color: #ff69b4;
+  font-size: 16px;
+  text-decoration: none;
+  padding: 14px 10px;
+  transition: 0.3s;
+  text-shadow: 0 0 4px #000;
+  position:relative;
+}
+.link-btn a:hover {
+  background: #ff69b4;
+  color:#000;
+  transform:scale(1.03);
+  box-shadow:0 0 15px #ff69b4;
+}
+
+/* 文字区域 */
+.text-box {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 22px 26px;
+  background:rgba(20,8,16,0.6);
+  border-left:3px solid #ff69b4;
+  text-align: left;
+  font-size: 16px;
+  line-height:2;
+  color:#eee;
+  backdrop-filter:blur(2px);
+}
+
+/* 返回 */
+.back {
+  margin: 60px 0;
+}
+.back a {
+  color: #ff69b4;
+  font-size: 18px;
+  text-decoration: none;
+  padding:10px 20px;
+  border:1px solid #ff69b4;
+  transition:0.3s;
+}
+.back a:hover {
+  background:#ff69b4;
+  color:#000;
+}
+
+/* 底部 */
+.footer {
+  margin-top: 60px;
+  padding: 22px 0;
+  background: #0d060a;
+  color: #ff69b4;
+  font-size: 12px;
+  border-top:1px solid #ff69b4;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 背景音乐：img/6 -->
+<audio loop autoplay>
+  <source src="img/6.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 警告条：醒目提示部分页面可能不安 -->
+<div class="warning-bar">
+  ⚠️ 警告：站内部分页面可能包含闪烁、晃动或诡异氛围，容易感到不适者慎入
+</div>
+
+<div class="top-marquee">
+<span>/// 草夯 /// MY LOVE /// 我喜欢这里 ///</span>
+</div>
+
+<h1>网站推荐</h1>
+<div class="sub-text">这里或奇怪，或有趣，我真的很喜欢</div>
+
+<div class="link-btn">
+<a href="https://um6bit.kikirara.jp/" target="_blank">??</a>
+<a href="https://templeofzeus.org/" target="_blank">??</a>
+<a href="http://xjtu.us/" target="_blank">??</a>
+<a href="https://www.newgrounds.com/portal/view/310598" target="_blank">??</a>
+<a href="https://deathpenaltyinfo.org/" target="_blank">??</a>
+<a href="https://slowroads.io/#A2-6edc222e@0/" target="_blank">??</a>
+<a href="https://cat-bounce.com/" target="_blank">??</a>
+<a href="http://obsidiansnow.net/" target="_blank">??</a>
+<a href="https://pointerpointer.com/" target="_blank">??</a>
+<a href="https://tableflipper.com/" target="_blank">??</a>
+</div>
+
+<div class="text-box">
+<p>我觉得他们很有意思 这就足够了。</p>
+<p>希望你也是！</p>
+</div>
+
+<div class="text-box">
+<p>如果你感到了不安，我对此非常抱歉</p>
+<p>可以去我的音乐盒玩玩哦！</p>
+
+</div>
+
+<div class="back">
+<a href="main.html">← 返回主页</a>
+</div>
+
+<div class="footer">© 2026 我的爱 | 无敌草夯王</div>
+
+</body>
+</html>

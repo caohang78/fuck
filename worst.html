@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>世界上最糟糕的人</title>
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html, body {
+  width:100%;
+  min-height:100vh;
+}
+
+/* 哥特暗黑背景 */
+body {
+  background: #0a0508;
+  background-image: 
+    radial-gradient(circle at 25% 10%, rgba(40, 10, 20, 0.4) 0%, transparent 35%),
+    radial-gradient(circle at 75% 90%, rgba(20, 5, 15, 0.5) 0%, transparent 40%);
+  color: #d8d0d8;
+  font-family: "Microsoft YaHei", serif;
+  line-height: 2;
+  padding: 50px 20px;
+  position: relative;
+}
+
+/* 哥特线条 */
+.gothic-line {
+  max-width: 700px;
+  height: 2px;
+  margin: 0 auto 40px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(180, 30, 80, 0.7),
+    rgba(120, 20, 60, 0.7),
+    transparent
+  );
+}
+
+/* 哥特标题 · 发光血红色 */
+h1 {
+  font-size: 44px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 
+    0 0 8px #ff4080,
+    0 0 24px #991040,
+    0 0 40px #550020;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #a898a8;
+  font-size: 16px;
+  margin-bottom: 60px;
+  font-style: italic;
+}
+
+/* 文章卡片 · 哥特暗黑 */
+.entry {
+  max-width: 800px;
+  margin: 50px auto;
+  background: rgba(15, 8, 12, 0.85);
+  border: 1px solid #442233;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 10;
+}
+
+/* 插图区域 */
+.entry-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-bottom: 2px solid #662244;
+  display: block;
+}
+
+/* 文章内容 */
+.entry-text {
+  padding: 36px 42px;
+}
+
+.entry-text h2 {
+  color: #ffafc8;
+  font-size: 22px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 6px rgba(255, 90, 140, 0.4);
+}
+
+.entry-text p {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #c8c0c8;
+}
+
+.entry-text em {
+  color: #ff70a0;
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* 返回按钮 */
+.back {
+  text-align: center;
+  margin-top: 80px;
+  position: relative;
+  z-index: 10;
+}
+
+.back a {
+  display: inline-block;
+  padding: 14px 36px;
+  color: #ff90b8;
+  text-decoration: none;
+  border: 1px solid #992255;
+  background: rgba(20, 10, 15, 0.6);
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.back a:hover {
+  background: #992255;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 80, 130, 0.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- BGM -->
+<audio loop autoplay>
+  <source src="img/9.mp3">
+</audio>
+
+<div class="gothic-line"></div>
+<h1>世界上最糟糕的人</h1>
+<div class="subtitle">这里存放我所有阴暗、破碎、真实的所思所想</div>
+
+<!-- 第一篇 -->
+<div class="entry">
+  <img src="img/osaka/w1.jpg" class="entry-img">
+  <div class="entry-text">
+    <h2>｜ 自噬</h2>
+    <p>我在曾经一段时间内痴迷于去观看各类"爱人"视频，我真的很害怕，也真的很好奇，在看见同类的生命猎奇地逝去后，我不免开始思考它们的灵魂是什么样的，是不是和我一样思考，那些施虐者用尽方法折磨同类又是为何，如果是我的话，又会怎么样？同样是人类，他们的思想究竟是什么样的？我很讨厌暴力，很讨厌杀戮，这也就是我为什么一直好奇，这一切为什么会发生？人类作为高等生物，彼此间却互相残杀，这难道不是很可笑吗？如果可以的话，我真的希望世界更美好！没有毒品，没有食人的富豪，没有战争，人人幸福，吃饱穿暖，他们的灵魂所拮据的躯壳可以支持他们思考，像我一样！尽管你此时正在屏幕那头嘲笑着我的思想，你这个刻薄的人！</p>
+  </div>
+</div>
+
+<!-- 第二篇 -->
+<div class="entry">
+  <img src="img/osaka/w2.jpg" class="entry-img">
+  <div class="entry-text">
+    <h2>｜ 死亡</h2>
+    <p>世界上一秒钟有1.8个人死亡，我的亲人朋友在其中一秒。世界上一秒钟有1700只动物死亡，我珍视的宠物也在其中一秒。男人可以变成女人或者老年富豪青春永驻，却没有保存或者转移自我意识的科技，奇怪了。难道真相信会有轮回转世那么有秩序的事情，于是没有人去解析一下这个只靠交配生出一块肉，不知道怎样就突然诞生的自我意识了。可能是个天才也可能蠢得像猪，身体是承载自我意识的容器，痛觉和触觉是连接身体的工具。身体的破坏会死亡，自我意识就消失了，就跟不知道他怎么来的去了哪一样！</p>
+  </div>
+</div>
+
+<!-- 第三篇 -->
+<div class="entry">
+  <img src="img/osaka/w3.jpg" class="entry-img">
+  <div class="entry-text">
+    <h2>｜ 麻木</h2>
+    <p>在我看来社交是调料粉末的社交，在相识和接触中彼此分到一些新的粉末来添加味道。这是与人结交后受影响的过程。75%的人是空的，他们没有自己的味道；别人是什么粉末他们就学习成那样，不在意也分辨不出烘干大便渣，你在他身上只能尝到1234种别人混合味和屎。一些不错的人，自身是很好的，但若不慎结交了不好的人，自己的运势和素养也会变得越来越差。85%的人的灵魂自杀了，我想象不出他们可能有个内心或者思考的样子。记得多和自己说话，在心里。比起大脑还没思考嘴巴就已经张开，还不如在心里写一千万字作文；不要发出声音因为他妈的没人想听见你的声音。我不会受任何人的影响所以我的味道如此纯正…独立..，一千个空脑子的人从我这里装走一千瓶调料，而我依然是纯正的盐。</p>
+  </div>
+</div>
+
+<div class="back">
+  <a href="main.html">← 返回主页</a>
+</div>
+
+</body>
+</html>

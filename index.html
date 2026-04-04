@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 已删除屏幕自适应代码 -->
+    <title>你为什么点进来？</title>
+    <style>
+        /* 全局基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #050505;
+            color: #880000;
+            text-align: center;
+            margin:0;
+            animation: shake 0.15s infinite;
+            overflow-x: hidden;
+        }
+        /* 动态噪点层：不停滚动的录像带颗粒 */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.08;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            animation: noiseMove 0.2s linear infinite;
+        }
+        @keyframes noiseMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+        @keyframes shake {
+            0% { transform: translate(0px, 0px) }
+            25% { transform: translate(0.5px, 0.5px) }
+            50% { transform: translate(0px, 0.5px) }
+            75% { transform: translate(0.5px, 0px) }
+            100% { transform: translate(0px, 0px) }
+        }
+        /* 标题闪烁频率调整为1.2秒，更柔和 */
+        @keyframes blinker {
+            50% { opacity: 0.1; }
+        }
+        /* 顶部长串导入文案（复刻目标网站风格） */
+        .import-text {
+            width: 100%;
+            padding: 15px 10px;
+            font-size: 12px;
+            color: #660000;
+            background: #110000;
+            border-bottom: 1px solid #330000;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: textScroll 30s linear infinite;
+            text-align: left;
+        }
+        @keyframes textScroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        /* 跑马灯区域 */
+        .marquee-area {
+            padding: 10px 0;
+            margin: 20px 0;
+        }
+        marquee {
+            color: #660000;
+            font-size: 15px;
+        }
+        /* 主容器：多板块布局 */
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 板块1：核心交互区（图片+提问+按钮） */
+        .interactive-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            padding: 20px 0;
+        }
+        /* 左侧图片容器样式 */
+        .left-img {
+            width: 200px;
+            height: 280px;
+            border: 2px solid #550000;
+            box-shadow: 0 0 15px #330000;
+            overflow: hidden;
+            animation: shake 0.2s infinite;
+        }
+        .left-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) sepia(20%) hue-rotate(340deg);
+        }
+        /* 提问内容（无框体） */
+        .question-content {
+            max-width: 500px;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            animation: blinker 1.2s linear infinite;
+            background: none;
+            border: none;
+            box-shadow: none;
+        }
+        .btn {
+            display: block;
+            width: 80%;
+            margin: 18px auto;
+            padding: 16px;
+            font-size: 18px;
+            background: #220000;
+            color: #cc2222;
+            border: 1px solid #440000;
+            cursor: pointer;
+            font-weight: normal;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #330000;
+            color: #ff3333;
+            box-shadow: 0 0 10px #440000;
+        }
+        /* 板块2：网站说明区（复刻多板块风格） */
+        .info-section {
+            margin: 50px 0;
+            padding: 20px;
+            border-top: 1px solid #330000;
+            border-bottom: 1px solid #330000;
+        }
+        .info-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #990000;
+        }
+        .info-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #770000;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* 板块3：侧边功能区（复刻小板块） */
+        .side-section {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        .side-card {
+            width: 180px;
+            padding: 15px;
+            background: #110000;
+            border: 1px solid #330000;
+            box-shadow: 0 0 8px #220000;
+            animation: shake 0.3s infinite;
+        }
+        .side-card-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #880000;
+        }
+        .side-card-text {
+            font-size: 12px;
+            color: #660000;
+        }
+        /* 底部隐藏按钮 */
+        .secret-btn {
+            position: fixed;
+            left: 10px;
+            bottom: 10px;
+            background: #110000;
+            color: #220000;
+            border: none;
+            padding: 5px 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .secret-btn:hover {
+            color: #440000;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+
+    <div class="import-text">
+        import os;import sys;import time;import random;import threading;import requests;from bs4 import BeautifulSoup;import json;import base64;import hashlib;import re;import urllib;import socket;import struct;import zlib;import gzip;import ssl;import uuid;import datetime;import math;import ctypes;import win32api;import win32con;import win32gui;import win32process;import winreg;import shutil;import tempfile;import subprocess;import psutil;import pyautogui;import cv2;import numpy as np;import pygame;import tkinter;import PIL;from PIL import Image;import sounddevice;import wavio;import pyaudio;import wave;import openai;import selenium;from selenium import webdriver;from selenium.webdriver.common.by import By;from selenium.webdriver.common.keys import Keys;from selenium.webdriver.support.ui import WebDriverWait;from selenium.webdriver.support import expected_conditions as EC;
+    </div>
+
+    <div class="marquee-area">
+        <marquee behavior="scroll" direction="left">
+            ⚠️ 这只是我的一时兴趣使然！一切内容都不要过于上心，享受这个笨拙的网站吧！ ⚠️
+        </marquee>
+    </div>
+
+    <div class="main-wrapper">
+        <section class="interactive-section">
+            <div class="left-png">
+                <!-- 替换为img/3.jpg -->
+                <img src="img/3.png" alt="诡异角色图">
+            </div>
+
+            <div class="question-content">
+                <h1>你为什么点进来？</h1>
+                <button class="btn" onclick="goPage(1)">我很好奇这些内容</button>
+                <button class="btn" onclick="goPage(2)">我不知道</button>
+                <button class="btn" onclick="goPage(3)">救救我</button>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2 class="info-title">关于这个网站</h2>
+            <p class="info-text">
+                这是一个个人网站！我将自己的灵感付诸于其中 没有任何恶意。<br>
+                一些惊吓内容是我故意为之 请做好准备，我没有任何恶意 只是觉得酷炫罢了。<br>
+                所有内容仅为趣味创作，请勿过度解读，希望你会喜欢这个网站。
+            </p>
+        </section>
+
+        <section class="side-section">
+            <div class="side-card">
+                <h3 class="side-card-title">选择须知</h3>
+                <p class="side-card-text">每个按钮对应不同的跳转目标 这个很容易理解</p>
+            </div>
+            <div class="side-card">
+                <h3 class="side-card-title">视觉提示</h3>
+                <p class="side-card-text">页面的抖动和噪点是正常效果，并非你的设备出现故障</p>
+            </div>
+            <div class="side-card">
+                <h3 class="side-card-title">音频说明</h3>
+                <p class="side-card-text">部分页面包含音频内容，点击页面任意位置即可触发播放</p>
+            </div>
+        </section>
+    </div>
+
+    <button class="secret-btn" onclick="goSecret()">我恨你</button>
+
+    <script>
+        function goPage(num) {
+            if (num === 1 || num === 2) {
+                window.location.href = "main.html";
+            } else if (num === 3) {
+                window.open("https://ys.mihoyo.com/main/", "_blank");
+            }
+        }
+        function goSecret() {
+            window.location.href = "secret.html";
+        }
+    </script>
+</body>
+</html>

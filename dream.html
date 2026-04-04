@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>大阪之梦1999</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:#000;
+  color:#fff;
+  font-family:sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* 背景：img/10 深度黑暗 */
+.bg-city{
+  position:fixed;
+  top:0;left:0;
+  width:100vw;height:100vh;
+  background: url('img/10.png');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  filter: brightness(0.25) contrast(1.3);
+  z-index:-3;
+}
+
+/* 黑色遮罩 */
+.dark-mask{
+  position:fixed;
+  top:0;left:0;
+  width:100vw;height:100vh;
+  background:#000;
+  opacity:0.6;
+  z-index:-2;
+}
+
+/* 霓虹忽明忽暗 */
+.glow{
+  position:fixed;
+  top:0;left:0;
+  width:100vw;height:100vh;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,80,200,0.4), transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(80,180,255,0.35), transparent 55%),
+    radial-gradient(circle at 50% 90%, rgba(255,140,0,0.2), transparent 60%);
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  z-index:-1;
+  pointer-events:none;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%  { opacity: 0.2; }
+  50% { opacity: 1; }
+  100%{ opacity: 0.2; }
+}
+
+/* ========== 顶部文字：彩色 + 霓虹动效 ========== */
+.top-text{
+  max-width:800px;
+  margin: 0 auto 60px;
+  padding:30px;
+  background:rgba(0,0,0,0.75);
+  border-left:4px solid #ff33cc;
+  text-align:center;
+  line-height:2;
+  font-size:18px;
+  backdrop-filter: blur(6px);
+  animation: textGlow 6s ease-in-out infinite;
+}
+@keyframes textGlow {
+  0%{ border-left-color:#ff33cc; }
+  50%{ border-left-color:#33ccff; }
+  100%{ border-left-color:#ff33cc; }
+}
+
+/* 文字配色 */
+.color1{color:#ff99dd;}
+.color2{color:#33ccff;}
+.color3{color:#ffcc00;}
+.color4{color:#ff3366;}
+.color5{color:#99ffcc;}
+
+/* ========== 标题 ========== */
+.container{
+  max-width:1400px;
+  margin:0 auto;
+  padding:80px 20px;
+  position:relative;
+  z-index:10;
+}
+.main-title{
+  text-align:center;
+  font-size:60px;
+  color:#ffc8f2;
+  text-shadow:0 0 20px #ff33cc, 0 0 50px #000;
+  letter-spacing:4px;
+  margin-bottom:10px;
+  animation: titlePulse 6s infinite alternate;
+}
+@keyframes titlePulse {
+  0%{ text-shadow:0 0 20px #ff33cc; }
+  100%{ text-shadow:0 0 40px #ff33cc, 0 0 60px #ff66aa; }
+}
+.sub-title{
+  text-align:center;
+  font-size:22px;
+  color:#ccc;
+  margin-bottom:60px;
+}
+
+/* 文案 */
+.text-box{
+  background:rgba(0,0,0,0.7);
+  border-left:4px solid #ff33cc;
+  padding:30px;
+  max-width:700px;
+  margin:0 auto 60px;
+  line-height:2.1;
+  text-align:center;
+  backdrop-filter:blur(5px);
+  animation: textGlow 6s ease-in-out infinite;
+}
+.text-box h2{
+  color:#ff99dd;
+  margin-bottom:12px;
+  font-size:26px;
+}
+
+/* ========== 照片墙：26张图 超大分开排布 突出展示 ========== */
+.photo-wall{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.photo-item{
+  background:rgba(0,0,0,0.5);
+  padding:12px;
+  border:1px solid rgba(255,150,200,0.2);
+  transition:0.4s;
+  position:relative;
+}
+.photo-item:hover{
+  transform:scale(1.08);
+  border-color:#ff33cc;
+  box-shadow:0 0 30px rgba(255,50,180,0.35);
+}
+.photo-item img{
+  width:100%;
+  display:block;
+  border-radius:4px;
+}
+
+/* 特殊尺寸，让布局更艺术 */
+.photo-item:nth-child(1){grid-column: span 2; grid-row: span 2;}
+.photo-item:nth-child(10){grid-column: span 2;}
+.photo-item:nth-child(18){grid-column: span 2;}
+.photo-item:nth-child(26){grid-column: span 4;}
+
+/* 返回 */
+.back{
+  text-align:center;
+  margin-top:80px;
+}
+.back a{
+  color:#ffc8ee;
+  text-decoration:none;
+  border:2px solid #ff33cc;
+  padding:16px 40px;
+  display:inline-block;
+  letter-spacing:2px;
+  background:rgba(255,50,180,0.05);
+  transition:0.3s;
+  animation: btnGlow 6s infinite alternate;
+}
+@keyframes btnGlow {
+  0%{ border-color:#ff33cc; color:#ffc8ee; }
+  100%{ border-color:#33ccff; color:#99ddff; }
+}
+.back a:hover{
+  background:#ff33cc;
+  color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-city"></div>
+<div class="dark-mask"></div>
+<div class="glow"></div>
+
+<audio loop autoplay>
+  <source src="img/5.mp3">
+</audio>
+
+<div class="container">
+
+  <!-- ========== 顶部彩色文字 + 动效 ========== -->
+  <div class="top-text">
+    <span class="color1">大阪是我最爱的动漫角色！</span><br>
+    <span class="color2">（你可以从各个方面看出这点）</span><br>
+    <span class="color3">她是如此天真可爱的形象，她的愚笨才是我真正爱她的原因</span><br>
+    <span class="color4">尽管是个呆呆的角色 最后可以收获到美丽的回忆</span><br>
+    <span class="color5">我也希望能活得纯粹而快乐</span><br>
+    <span class="color1">于是 我创建了这个栏目 我爱她❤</span>
+  </div>
+
+  <div class="main-title">大阪之梦1999</div>
+  <div class="sub-title">Dream Of Osaka 1999</div>
+
+  <div class="text-box">
+    <h2>大阪の夢 1999</h2>
+    灯火が空を埋め尽くした夜<br>
+    美しくて、切なくて、空しい<br>
+    これは1999年の大阪の夢
+  </div>
+
+  <!-- ========== 26张照片 路径已修改 ========== -->
+  <div class="photo-wall">
+    <div class="photo-item"><img src="img/osaka/A.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/B.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/C.png"></div>
+    <div class="photo-item"><img src="img/osaka/D.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/E.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/F.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/G.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/H.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/I.png"></div>
+    <div class="photo-item"><img src="img/osaka/J.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/K.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/L.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/M.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/N.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/O.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/P.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/Q.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/R.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/S.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/T.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/U.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/V.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/W.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/X.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/Y.jpg"></div>
+    <div class="photo-item"><img src="img/osaka/Z.jpg"></div>
+  </div>
+
+  <div class="back">
+    <a href="main.html">← 2026</a>
+  </div>
+</div>
+
+</body>
+</html>

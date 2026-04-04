@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>bro有话说💀</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* 基础背景 */
+body{
+  background:#000;
+  color:#eee;
+  font-family:sans-serif;
+}
+
+/* 背景图单独分层 → 只暗背景，图片不影响 */
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;
+  width:100vw;height:100vh;
+  background-image:url('img/90.png');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  filter:brightness(0.4); /* 背景深度变暗 */
+  z-index:-1;
+}
+
+/* 四角蜘蛛网 → 超大、超明显、不挡内容 */
+.web{
+  position:fixed;
+  font-size:100px;
+  opacity:0.5;
+  z-index:0;
+  pointer-events:none;
+}
+.web1{top:-20px;left:10px;}
+.web2{top:-20px;right:10px;}
+.web3{bottom:-20px;left:10px;}
+.web4{bottom:-20px;right:10px;}
+
+/* 🦇 蝙蝠 超快 超混乱 */
+.bat{
+  position:fixed;
+  font-size:30px;
+  z-index:999;
+  pointer-events:none;
+}
+.bat1{animation:b1 3.2s linear infinite;}
+.bat2{animation:b2 2.8s linear infinite 0.3s;}
+.bat3{animation:b3 3.6s linear infinite 0.7s;}
+.bat4{animation:b4 2.5s linear infinite 0.2s;}
+.bat5{animation:b5 3s linear infinite 0.5s;}
+
+@keyframes b1{0%{left:-6vw;top:3vh;}100%{left:106vw;top:95vh;}}
+@keyframes b2{0%{left:-6vw;top:35vh;}100%{left:106vw;top:5vh;}}
+@keyframes b3{0%{left:-6vw;top:65vh;}100%{left:106vw;top:35vh;}}
+@keyframes b4{0%{left:-6vw;top:15vh;}100%{left:106vw;top:75vh;}}
+@keyframes b5{0%{left:-6vw;top:85vh;}100%{left:106vw;top:25vh;}}
+
+/* 内容层 */
+.main{
+  max-width:920px;
+  margin:0 auto;
+  padding:50px 20px;
+  position:relative;
+  z-index:10;
+}
+
+.title{
+  text-align:center;
+  font-size:44px;
+  color:#ff3333;
+  margin-bottom:8px;
+  text-shadow:0 0 10px #000;
+}
+.sub{
+  text-align:center;
+  margin-bottom:35px;
+  color:#ccc;
+}
+
+.text{
+  background:rgba(0,0,0,0.65);
+  border-left:4px solid #ff3333;
+  padding:22px;
+  margin-bottom:45px;
+  line-height:1.8;
+  max-width:650px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.text h3{
+  color:#ff3333;
+  margin-bottom:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.grid div:nth-child(3n){
+  transform:translateY(-6px) rotate(1deg);
+}
+.grid div:nth-child(3n+1){
+  transform:translateY(6px) rotate(-1deg);
+}
+
+.card{
+  background:rgba(0,0,0,0.75);
+  padding:10px;
+  border-radius:6px;
+  transition:0.2s;
+}
+.card:hover{
+  transform:scale(1.05) !important;
+  border-color:#ff3333;
+}
+.card img{
+  width:100%;
+  border-radius:4px;
+  display:block;
+}
+.card p{
+  text-align:center;
+  margin-top:8px;
+  color:#ff6666;
+  font-size:14px;
+}
+
+.back{
+  text-align:center;
+  margin-top:50px;
+}
+.back a{
+  color:#ff3333;
+  text-decoration:none;
+  border:2px solid #ff3333;
+  padding:10px 24px;
+  display:inline-block;
+  border-radius:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 四角清晰可见的蜘蛛网 🕸️ -->
+<div class="web web1">🕸️</div>
+<div class="web web2">🕸️</div>
+<div class="web web3">🕸️</div>
+<div class="web web4">🕸️</div>
+
+<!-- 🦇 蝙蝠 -->
+<div class="bat bat1">🦇</div>
+<div class="bat bat2">🦇</div>
+<div class="bat bat3">🦇</div>
+<div class="bat bat4">🦇</div>
+<div class="bat bat5">🦇</div>
+
+<audio loop autoplay>
+  <source src="img/4.mp3">
+</audio>
+
+<div class="main">
+  <div class="title">bro有话说💀</div>
+  <div class="sub">这期其实是有人定制的。？</div>
+
+  <div class="text">
+    <h3>💀 bro の 内心</h3>
+    别笑 你死了你也这样<br>
+    当灵魂与肉体都消失之后 还剩什么？<br>
+    当然只剩我了啊<br>
+    这时候，人人平等，没有善恶美丑之分
+  </div>
+
+  <div class="grid">
+    <div class="card"><img src="img/!.jpg"><p>bro很惊讶💀</p></div>
+    <div class="card"><img src="img/@.jpg"><p>bro感受美💀</p></div>
+    <div class="card"><img src="img/%23.jpg"><p>bro在度假💀</p></div>
+    <div class="card"><img src="img/!!.jpg"><p>bro以为自己有肺💀</p></div>
+    <div class="card"><img src="img/%.jpg"><p>bro抽烟＋1💀</p></div>
+    <div class="card"><img src="img/&.jpg"><p>bro觉得很赞💀</p></div>
+    <div class="card"><img src="img/(.jpg"><p>bro睡着了💀</p></div>
+    <div class="card"><img src="img/).jpg"><p>bro睡醒了💀</p></div>
+    <div class="card"><img src="img/{.jpg"><p>bro很壮硕💀</p></div>
+    <div class="card"><img src="img/}.jpg"><p>bro玩闹中💀</p></div>
+    <div class="card"><img src="img/[.jpg"><p>🔥💀</p></div>
+    <div class="card"><img src="img/].jpg"><p>bro很爱飞💀</p></div>
+  </div>
+
+  <div class="back">
+    <a href="main.html">← 返回主页</a>
+  </div>
+</div>
+
+</body>
+</html>

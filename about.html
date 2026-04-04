@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>关于网站作者</title>
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html, body {
+  width:100%;
+  min-height:100vh;
+}
+
+body {
+  background: linear-gradient(135deg, #101424, #1a1f3a, #14203a, #1d1b3f);
+  background-size: 300% 300%;
+  animation: bgFlow 12s ease infinite;
+  color: #e0e6ff;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  line-height: 1.9;
+  padding: 60px 20px;
+  position: relative;
+}
+
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes glowBreath {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+.avatar-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  position: relative;
+  z-index: 10;
+  animation: float 5s ease-in-out infinite;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #a0c4ff;
+  box-shadow: 0 0 22px rgba(140, 180, 255, 0.6);
+  animation: glowBreath 3s infinite;
+}
+
+.bubble {
+  background: rgba(16, 22, 40, 0.9);
+  border: 1px solid #a0c4ff;
+  padding: 16px 22px;
+  border-radius: 20px;
+  position: relative;
+  max-width: 440px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: #a0c4ff;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.moon-line {
+  max-width: 700px;
+  height: 2px;
+  margin: 0 auto 50px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(140, 180, 255, 0.8),
+    rgba(180, 140, 255, 0.8),
+    transparent
+  );
+  animation: glowBreath 4s infinite;
+}
+
+h1 {
+  font-size: 42px;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 12px;
+  text-shadow: 
+    0 0 6px #c8d8ff,
+    0 0 18px #8caaff,
+    0 0 32px #6a8cff;
+  animation: glowBreath 3s infinite;
+  position: relative;
+  z-index: 10;
+}
+
+.subtitle {
+  text-align: center;
+  color: #c2d1ff;
+  font-size: 16px;
+  margin-bottom: 50px;
+  text-shadow: 0 0 6px rgba(140, 180, 255, 0.4);
+  position: relative;
+  z-index: 10;
+}
+
+.author-card {
+  max-width: 680px;
+  margin: 28px auto;
+  padding: 32px 38px;
+  background: rgba(16, 22, 40, 0.8);
+  border-left: 3px solid #9cb8e8;
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  position: relative;
+  z-index: 10;
+  transition: 0.3s;
+}
+.author-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 38px rgba(140, 180, 255, 0.2);
+}
+
+.author-card p {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.author-card em {
+  color: #d4e0ff;
+  font-style: normal;
+  font-weight: bold;
+  text-shadow: 0 0 6px rgba(140, 180, 255, 0.5);
+}
+
+.contact-card {
+  max-width: 400px;
+  margin: 36px auto;
+  padding: 22px 28px;
+  background: rgba(22, 16, 40, 0.85);
+  border: 2px solid #e2a0ff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 24px rgba(226, 160, 255, 0.3);
+  position: relative;
+  z-index: 10;
+  animation: glowBreath 3s infinite;
+}
+.contact-card p {
+  font-size: 17px;
+  color: #f0e0ff;
+  font-weight: bold;
+  text-shadow: 0 0 6px rgba(226, 160, 255, 0.7);
+}
+
+.back {
+  text-align: center;
+  margin-top: 70px;
+  position: relative;
+  z-index: 10;
+}
+
+.back a {
+  display: inline-block;
+  padding: 12px 32px;
+  color: #c8d8ff;
+  text-decoration: none;
+  border: 1px solid #a0c4ff;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 6px rgba(140, 180, 255, 0.4);
+}
+
+.back a:hover {
+  background: #a0c4ff;
+  color: #0f172a;
+  box-shadow: 0 0 22px rgba(140, 180, 255, 0.6);
+}
+</style>
+</head>
+
+<body>
+
+<audio loop autoplay>
+  <source src="img/8.mp3">
+</audio>
+
+<div class="avatar-box">
+  <img src="img/osaka/Z.jpg" class="avatar">
+  <div class="bubble">
+    <p>你好呀～这是我最后设计的页面，我现在很开心</p>
+  </div>
+</div>
+
+<div class="moon-line"></div>
+
+<h1>关于网站作者</h1>
+<div class="subtitle">你们都认识我了 大概吧</div>
+
+<div class="author-card">
+  <p>我是曹航 这个网站是我一手建立起来的</p>
+  <p>现在是凌晨3点，我还在电脑面前打字</p>
+  <p>但我并不后悔</p>
+</div>
+
+<div class="author-card">
+  <p>我真的嘴巴很笨，尽管我可能很喜欢你们。</p>
+  <p>所以我做了这个网站，希望你们可以更了解我</p>
+  <p>这里的每一行字、每一张图、每一段旋律，都是<em>最真实的我</em>。</p>
+</div>
+
+<div class="author-card">
+  <p>我敏感、冲动、偶尔情绪化，但永远对你保持真诚。</p>
+  <p>我喜欢热闹，喜欢朋友，喜欢我身边的一切</p>
+</div>
+
+<div class="author-card">
+  <p>谢谢你来到这里，愿意了解我，愿意停留片刻。</p>
+  <p><em>我是这个网站的建造者，也是永远热爱这里的人。</em></p>
+</div>
+
+<div class="contact-card">
+  <p>📩 作者 QQ：1053148708</p>
+</div>
+
+<div class="back">
+  <a href="main.html">← 返回主页</a>
+</div>
+
+</body>
+</html>

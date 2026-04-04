@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>更新公告 | MY LOVE</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Ma+Shan+Zheng&family=Indie+Flower&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+html, body {
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+body {
+  /* ========== 这里只改了背景：双海报 4.avif + 5.avif ========== */
+  background:
+    url("img/4.avif") no-repeat center center fixed,
+    url("img/5.avif") no-repeat center center fixed,
+    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238b4513' fill-opacity='0.3' fill-rule='even'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(10,10,10,0.92), rgba(5,5,5,0.98));
+  background-size: cover, cover, 100px 100px, cover;
+  background-attachment: fixed;
+  background-blend-mode: overlay, multiply, multiply, normal;
+  font-family: 'Orbitron', 'Ma Shan Zheng', sans-serif;
+  color: #ff4d4d;
+  line-height: 1.8;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  animation: tv-shake 0.15s infinite alternate ease-in-out;
+}
+
+.tv-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(0,0,0,0.15) 1px,
+    transparent 2px
+  );
+  filter: contrast(1.1) brightness(0.95);
+  animation: tv-flicker 0.3s infinite alternate;
+  opacity: 0.2;
+}
+@keyframes tv-flicker {
+  0%{opacity:0.18;}
+  100%{opacity:0.25;}
+}
+@keyframes tv-shake {
+  0%{transform:translate(0,0);}
+  100%{transform:translate(0.5px,0.5px);}
+}
+
+.smoke {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.smoke-item-near,
+.smoke-item-mid,
+.smoke-item-far {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px) grayscale(100%);
+  animation: smoke-rise 35s linear infinite;
+}
+@keyframes smoke-rise {
+  0%{transform:translateY(120vh); opacity:0.4;}
+  100%{transform:translateY(-120vh); opacity:0;}
+}
+.smoke-item-near {
+  background: rgba(100,100,100,0.5);
+  width: 500px;
+  height: 500px;
+}
+.smoke-item-mid {
+  background: rgba(80,80,80,0.35);
+  width: 400px;
+  height: 400px;
+}
+.smoke-item-far {
+  background: rgba(60,60,60,0.25);
+  width: 300px;
+  height: 300px;
+}
+
+.sparks {
+  position: fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.spark {
+  position:absolute;
+  background:#ff9900;
+  border-radius:50%;
+  box-shadow:0 0 10px #ff9900,0 0 20px #ff6600;
+  animation:spark-flicker 1.2s infinite alternate;
+}
+@keyframes spark-flicker {
+  0%{opacity:0.4;}100%{opacity:1;}
+}
+
+.notebook-container {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  position: relative;
+  z-index: 10;
+}
+.notebook {
+  background: #1a1a1a;
+  padding: 40px 50px;
+  border: 2px solid #ff3333;
+  border-left: 10px solid #ff0000;
+  text-align: left;
+  transform: rotate(-0.8deg);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+}
+.notebook-title { display: none; }
+
+.log-date {
+  font-size: 18px;
+  color: #b83227;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-family: 'Indie Flower', cursive;
+  letter-spacing: 1px;
+}
+.log-content {
+  font-size: 19px;
+  color: #d4c8b8;
+  line-height: 1.8;
+  font-family: 'Indie Flower', cursive;
+  animation: hand-write 0.5s infinite alternate ease-in-out;
+}
+@keyframes hand-write {
+  0%{transform:translate(0.5px,0.5px);}
+  100%{transform:translate(-0.5px,-0.5px);}
+}
+.log-item {
+  margin-bottom:25px;
+  padding-bottom:15px;
+  border-bottom:1px dashed #ff3333;
+}
+
+h1 {
+  font-size: 62px;
+  color: #b83227;
+  text-shadow: 0 0 18px #b83227, 0 0 35px #80241b;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 10;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 4px;
+  display: inline-block;
+  padding: 15px 45px;
+  border: 3px solid #8b4513;
+  background: rgba(20, 15, 10, 0.98);
+  box-shadow: 0 0 25px rgba(0,0,0,0.9), 0 0 15px rgba(184, 50, 39, 0.4);
+  animation: text-distort 0.4s infinite alternate ease-in-out;
+  text-align:center;
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+}
+@keyframes text-distort {
+  0%{text-shadow:0 0 18px #b83227,0 0 35px #80241b,1px 1px 0 #8b4513;}
+  100%{text-shadow:0 0 18px #b83227,0 0 35px #80241b,-1px -1px 0 #8b4513;}
+}
+
+.sub-title {
+  font-size: 24px;
+  color: #d4af37;
+  font-style: normal;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 10;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px #d4af37;
+  text-align:center;
+}
+
+.back-btn {
+  padding: 18px 50px;
+  background: linear-gradient(to bottom, #443322, #221100);
+  color: #d4af37;
+  border: 3px solid #8b4513;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.4s ease-in-out;
+  position: relative;
+  z-index: 10;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  box-shadow: 0 8px 0 #8b4513, 0 0 20px rgba(0,0,0,0.8), 0 0 10px rgba(212, 175, 55, 0.2);
+  border-radius: 2px;
+  transform: rotate(0.5deg);
+}
+.back-btn:hover {
+  background: linear-gradient(to bottom, #554433, #332211);
+  color: #ff9900;
+  box-shadow: 0 4px 0 #8b4513, 0 0 25px #ff6600;
+  transform: rotate(0.5deg) translateY(4px);
+}
+
+@media (max-width: 900px) {
+  h1{font-size:50px;padding:12px 35px;}
+  .notebook{padding:30px 35px;}
+}
+@media (max-width: 600px) {
+  h1{font-size:40px;padding:10px 25px;}
+  .notebook{padding:25px 20px;}
+  .back-btn{padding:15px 40px;font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="tv-effect"></div>
+<div class="smoke" id="smokeContainer"></div>
+<div class="sparks"></div>
+
+<audio id="bgm" loop>
+  <source src="img/1.mp3" type="audio/mpeg">
+</audio>
+
+<h1>更新公告</h1>
+<div class="sub-title">Update Announcement | 1950s Industrial Style</div>
+
+<div class="notebook-container">
+  <div class="notebook">
+    <div class="log-item">
+      <div class="log-date">2026.04.04 今日</div>
+      <div class="log-content">
+        • 更换工厂背景海报为img/4.avif + img/5.avif<br>
+        • 双海报叠加显示，氛围感拉满<br>
+        • 重构烟雾效果为全屏工厂扩散轨迹<br>
+        • 所有更新日志改为工人手写记事本样式
+      </div>
+    </div>
+    <div class="log-item">
+      <div class="log-date">2026.04.03</div>
+      <div class="log-content">
+        • 网站主体结构完成，暗黑红黑风格搭建<br>
+        • 添加页面抖动、噪点、不安感特效<br>
+        • 加入流星背景，强化视觉氛围<br>
+        • 完成 index 与 main 页面基础布局
+      </div>
+    </div>
+    <div class="log-item">
+      <div class="log-date">2026.04.02</div>
+      <div class="log-content">
+        • 替换网站图片为本地 img/1、img/2、img/3<br>
+        • 调整图片尺寸为 600×500 左右，压缩画质<br>
+        • 统一全站文字红色系，优化排版间距
+      </div>
+    </div>
+    <div class="log-item">
+      <div class="log-date">2026.04.01</div>
+      <div class="log-content">
+        • 导航栏完善，添加所有子页面入口<br>
+        • 仿照“大阪之梦1999”格式，为每个页面添加英文副标题<br>
+        • 优化文字闪烁、发光、晃动动画
+      </div>
+    </div>
+    <div class="log-item">
+      <div class="log-date">上周更早</div>
+      <div class="log-content">
+        • 确定网站整体风格：黑暗诡异、不安美学<br>
+        • 参考暴力王作品视觉，搭建基础页面<br>
+        • 构思网站结构：首页、主页、音乐、留言、关于我等
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="back-btn" onclick="location.href='main.html'">返回主页</button>
+
+<script>
+const smoke = document.getElementById('smokeContainer');
+for(let i=0;i<12;i++){
+  let el = document.createElement('div');
+  el.className = i%3==0 ? 'smoke-item-near' : i%3==1 ? 'smoke-item-mid' : 'smoke-item-far';
+  el.style.left = Math.random()*100 + '%';
+  el.style.animationDelay = -Math.random()*35 + 's';
+  smoke.appendChild(el);
+}
+
+const sparks = document.querySelector('.sparks');
+for(let i=0;i<80;i++){
+  let s = document.createElement('div');
+  s.className = 'spark';
+  let size = Math.random()*3 + 1;
+  s.style.width = size+'px';
+  s.style.height = size+'px';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  s.style.animationDelay = Math.random()*2+'s';
+  sparks.appendChild(s);
+}
+
+document.addEventListener('click',()=>{
+  document.getElementById('bgm').play().catch(()=>{});
+},{once:true});
+</script>
+
+</body>
+</html>

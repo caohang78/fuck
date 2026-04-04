@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>为什么会有此网站</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+KuaiLe&display=swap');
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background: #121212;
+  background-image: radial-gradient(circle at 20% 20%, #200a1a 0%, #121212 60%);
+  color: #e0e0e0;
+  font-family: 'Noto Serif SC', serif;
+  line-height: 2;
+  text-align: center;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  
+  animation: unsettle 0.25s infinite alternate;
+}
+
+@keyframes unsettle {
+  0% { transform: translate(0px, 0px); }
+  50% { transform: translate(0.5px, 0.5px); }
+  100% { transform: translate(-0.5px, -0.5px); }
+}
+
+.warning-bar {
+  background: #220c1b;
+  color: #ffdd57;
+  padding: 10px 0;
+  font-size:14px;
+  font-weight:bold;
+  border-bottom: 2px solid #ff69b4;
+  text-shadow: 0 0 6px #000;
+  position: relative;
+  z-index: 999;
+}
+
+.top-marquee {
+  background: #1a0714;
+  color: #ff69b4;
+  padding: 8px 0;
+  font-size:13px;
+  white-space: nowrap;
+  overflow: hidden;
+  position:relative;
+  z-index: 999;
+  border-bottom:1px solid #ff69b4;
+}
+.top-marquee span {
+  display:inline-block;
+  animation: scroll 18s linear infinite;
+}
+@keyframes scroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+h1 {
+  font-family: 'ZCOOL KuaiLe', cursive;
+  color: #ff69b4;
+  font-size: 42px;
+  margin: 50px 0 30px;
+  text-shadow: 0 0 12px #ff69b4, 0 0 24px #ff1493;
+  animation: titleGlow 1.6s infinite alternate;
+  position: relative;
+  z-index: 999;
+}
+@keyframes titleGlow {
+  0% { opacity: 1; text-shadow: 0 0 10px #ff69b4; }
+  100% { opacity: 0.85; text-shadow: 0 0 25px #ff69b4; }
+}
+
+.sub-text {
+  color:#ccc;
+  font-size:15px;
+  opacity:0.8;
+  margin-bottom:40px;
+  position: relative;
+  z-index: 999;
+}
+
+.text-box {
+  max-width: 680px;
+  margin: 28px auto;
+  padding: 26px 30px;
+  background:rgba(20,8,16,0.6);
+  border-left:3px solid #ff69b4;
+  text-align: left;
+  font-size: 16px;
+  line-height:2;
+  color:#eee;
+  backdrop-filter:blur(2px);
+  position: relative;
+  z-index: 999;
+}
+
+.highlight {
+  color: #ff69b4;
+  font-weight: bold;
+}
+
+.back {
+  margin: 60px 0;
+  position: relative;
+  z-index: 999;
+}
+.back a {
+  color: #ff69b4;
+  font-size: 18px;
+  text-decoration: none;
+  padding:10px 20px;
+  border:1px solid #ff69b4;
+  transition:0.3s;
+}
+.back a:hover {
+  background:#ff69b4;
+  color:#000;
+}
+
+.footer {
+  margin-top: 60px;
+  padding: 22px 0;
+  background: #0d060a;
+  color: #ff69b4;
+  font-size: 12px;
+  border-top:1px solid #ff69b4;
+  position: relative;
+  z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<audio loop autoplay>
+  <source src="img/7.mp3" type="audio/mpeg">
+</audio>
+
+<div class="warning-bar">
+  关注暴力王喵！https://space.bilibili.com/215184946?spm_id_from=333.788.upinfo.head.click
+</div>
+
+<div class="top-marquee">
+<span>thank you！</span>
+</div>
+
+<h1>为什么会有此网站</h1>
+<div class="sub-text">没有宏大理由，只是心动了，就做了</div>
+
+<div class="text-box">
+<p>其实没有什么特别正式的理由。</p>
+<p>某天晚上突然<span class="highlight">一时兴起</span>，想给自己建一个网站。</p>
+</div>
+
+<div class="text-box">
+<p>因为<span class="highlight">真的很热爱</span>那些喜欢的角色、喜欢的音乐、奇怪的网站。</p>
+<p>想把所有打动我的、治愈我的、让我觉得有趣的东西，都放在同一个地方。</p>
+</div>
+
+<div class="text-box">
+<p>这里没有目的，没有意义，也不用迎合任何人。</p>
+<p>不用好看，不用正经，不用被理解，只要我自己喜欢就够了。</p>
+</div>
+
+<div class="text-box">
+<p>于是敲着敲着代码，放着喜欢的图和音乐，这个网站就慢慢出现了。</p>
+<p>它是我的情绪，我的热爱，也是我某一部分的人生。</p>
+<p><span class="highlight">一时兴起，满心热爱，仅此而已。</span></p>
+</div>
+
+<div class="back">
+<a href="main.html">← 返回主页</a>
+</div>
+
+<div class="footer">© 2026 我的爱 | 无敌草夯王</div>
+
+</body>
+</html>

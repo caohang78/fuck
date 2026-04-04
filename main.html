@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MY LOVE</title>
+<style>
+/* 只加载必要字体，减少资源加载 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&family=Pacifico&family=Dancing+Script:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 流星背景：初始隐藏+性能优化 */
+.background-meteor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #1a1a1a;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    will-change: opacity;
+}
+
+/* 简化流星动画，减少GPU压力 */
+.meteor {
+    position: absolute;
+    background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0));
+    border-radius: 50% 0 0 50%;
+    opacity: 0;
+    animation: meteor-fall linear infinite, meteor-fade 0.5s ease-in-out;
+    transform-origin: top left;
+    will-change: transform, opacity;
+}
+
+@keyframes meteor-fade {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* 简化流星下落动画 */
+@keyframes meteor-fall {
+    0% {
+        transform: translate(0, 0) rotate(25deg);
+        opacity: 1;
+        box-shadow: 0 0 10px #fff, 0 0 20px rgba(255,255,255,0.8);
+    }
+    90% {
+        opacity: 0.2;
+        box-shadow: 0 0 5px #fff;
+    }
+    100% {
+        transform: translate(-250px, 400px) rotate(25deg);
+        opacity: 0;
+        box-shadow: none;
+    }
+}
+
+body {
+    background: transparent;
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.9;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    /* 弱化页面抖动，减少卡顿 */
+    animation: unsettle 0.2s infinite alternate;
+    filter: blur(0.2px) contrast(1.1);
+    color: #ff0000;
+    will-change: transform;
+}
+
+/* 简化抖动动画 */
+@keyframes unsettle {
+    0% { transform: translate(0px, 0px) skew(0deg); }
+    100% { transform: translate(0.1px, 0.1px) skew(0.1deg); }
+}
+
+.top-marquee {
+    background: #2b0000;
+    padding: 6px 0;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scroll 25s linear infinite; /* 放慢滚动，减少消耗 */
+    color: #ff0000;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+h1 {
+    font-family: 'Ma Shan Zheng', 'Pacifico', cursive;
+    font-size: 72px;
+    margin: 20px 0 10px 0;
+    text-shadow: 0 0 8px #cc0000, 0 0 15px #cc0000;
+    animation: titleFlash 1s infinite alternate; /* 放慢闪烁 */
+    color: #cc0000;
+}
+
+@keyframes titleFlash {
+    0% { opacity: 1; }
+    100% { opacity: 0.9; }
+}
+
+.love-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 48px;
+    margin: 0 0 30px 0;
+    animation: colorChange 4s linear infinite, shake 0.8s infinite alternate;
+    text-shadow: 0 0 15px #ff0000;
+    color: #ff0000;
+}
+
+@keyframes colorChange {
+    0% { color: #ff0000; }
+    20% { color: #ff4d4d; }
+    40% { color: #ff8080; }
+    60% { color: #ffb3b3; }
+    80% { color: #ff8080; }
+    100% { color: #ff0000; }
+}
+
+@keyframes shake {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.05) rotate(1deg); } /* 弱化缩放/旋转 */
+    100% { transform: scale(1) rotate(-1deg); }
+}
+
+.slogan {
+    font-size: 22px;
+    margin: 20px 0;
+    text-shadow: 1px 1px 3px #000;
+    color: #ff0000;
+}
+
+/* 导航栏优化：减少星星+简化样式 */
+.nav-box {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(17,17,17,0.9);
+    border-left: 5px solid #ff4d4d;
+    text-align: left;
+    position: relative;
+    border-radius: 4px;
+}
+
+/* 导航星星：减少数量+简化动画 */
+.nav-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.nav-star {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 2px #fff;
+    animation: nav-twinkle 3s infinite alternate; /* 放慢动画 */
+    opacity: 0.6;
+    will-change: opacity;
+}
+
+@keyframes nav-twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.9; }
+}
+
+.nav-item {
+    margin: 12px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-item a {
+    display: block;
+    font-size: 17px;
+    text-decoration: none;
+    transition: padding 0.3s; /* 简化hover效果 */
+    text-shadow: 1px 1px 2px #000;
+    color: #ff0000;
+}
+
+.nav-item a:hover {
+    padding-left: 8px;
+    text-shadow: 0 0 6px #ff4d4d;
+}
+
+/* 英文副标题：去掉下划线+保留花体字 */
+.nav-item .sub-text {
+    font-size: 13px;
+    color: #ff8080 !important;
+    margin-left: 10px;
+    font-family: 'Dancing Script', cursive;
+    line-height: 1.4;
+    /* 去掉下划线 */
+}
+
+.img-center {
+    margin: 20px auto;
+}
+
+.img-center img {
+    max-width: 85%;
+    border: 2px solid #ff4d4d;
+    animation: imgShake 0.3s infinite alternate; /* 放慢动画 */
+}
+
+@keyframes imgShake {
+    0% { filter: blur(0.2px); }
+    100% { filter: blur(0.3px); }
+}
+
+.write-box {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 20px;
+    text-align: left;
+    font-size: 16px;
+    text-shadow: 0.5px 0.5px 1px #000;
+}
+
+.write-box h3 {
+    font-size: 20px;
+    text-shadow: 1px 1px 2px #000;
+    color: #ff8080 !important;
+}
+
+.write-box p {
+    color: #ff4d4d !important;
+}
+
+.thanks {
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 15px 20px;
+    font-size: 16px;
+    text-align: center;
+    text-shadow: 1px 1px 2px #000;
+    border-top: 1px solid #ff4d4d;
+    position: relative;
+    color: #ff0000;
+}
+
+.thanks:hover::after {
+    content: "GP. DZC.";
+    position: absolute;
+    right: 20px;
+    opacity: 0.3;
+    font-size: 14px;
+    color: #ff4d4d;
+}
+
+.footer {
+    margin-top: 20px;
+    padding: 15px 0;
+    background: #111;
+    font-size: 12px;
+    text-shadow: 1px 1px 2px #000;
+    color: #ff0000;
+}
+</style>
+</head>
+<body>
+
+<div class="background-meteor" id="meteorContainer"></div>
+
+<audio id="bgm" loop preload="auto">
+  <source src="bgm.mp3" type="audio/mpeg">
+  您的浏览器不支持音频播放
+</audio>
+
+<script>
+// 性能优化：批量创建DOM+减少元素数量
+window.addEventListener('load', function() {
+    document.getElementById('meteorContainer').style.opacity = 1;
+    
+    // 流星数量从220减少到120
+    const meteorContainer = document.getElementById('meteorContainer');
+    const meteorFragment = document.createDocumentFragment();
+    const meteorCount = 120;
+
+    for(let i=0;i<meteorCount;i++){
+        let m = document.createElement('div');
+        m.className = 'meteor';
+        m.style.left = Math.random()*100+'%';
+        m.style.top = Math.random()*100+'%';
+        
+        const meteorWidth = Math.random()*2 + 1; 
+        const meteorHeight = Math.random()*50 + 50;
+        m.style.width = meteorWidth + 'px';
+        m.style.height = meteorHeight + 'px';
+        
+        m.style.animationDuration = (Math.random()*3 + 2)+'s'; // 放慢动画
+        m.style.animationDelay = Math.random()*5+'s';
+        
+        meteorFragment.appendChild(m);
+    }
+    meteorContainer.appendChild(meteorFragment);
+
+    // 导航星星：从80减少到40
+    const navStars = document.createElement('div');
+    navStars.className = 'nav-stars';
+    document.querySelector('.nav-box').appendChild(navStars);
+    
+    const navStarFragment = document.createDocumentFragment();
+    const navStarCount = 40;
+
+    for(let i=0;i<navStarCount;i++){
+        let s = document.createElement('div');
+        s.className = 'nav-star';
+        s.style.left = Math.random()*95+'%';
+        s.style.top = Math.random()*95+'%';
+        s.style.animationDelay = Math.random()*3+'s';
+        navStarFragment.appendChild(s);
+    }
+    navStars.appendChild(navStarFragment);
+});
+
+// 简化BGM播放逻辑
+document.addEventListener('click', playBGM);
+document.addEventListener('touchstart', playBGM);
+let bgmPlayed = false;
+function playBGM() {
+    if (!bgmPlayed) {
+        const bgm = document.getElementById('bgm');
+        bgm.play().then(() => {
+            bgmPlayed = true;
+        }).catch(err => {
+            alert('点击页面任意位置即可播放BGM');
+        });
+    }
+}
+</script>
+
+<div class="top-marquee">/// DREAM OF OSAKA 1999 ///草夯 /// MY LOVE ///</div>
+
+<h1>2026 ME and YOU</h1>
+<div class="love-text">I Love U！</div>
+
+<div class="slogan">
+我很早之前就开始筹备一个个人网站了，如今它成了现实，这让我如此的喜悦！<br>
+大部分灵感来自我最喜欢的艺术家暴力王，包括一些让人不安的视觉效果<br>
+如果吓到你了 我对此表示很抱歉，我只是一个傻逼高中生，并没有什么恶意<br>
+希望你在看完这个网站后 可以更了解我 和我的一些天马行空的想法<br>
+以真挚的情感；给你所有我想告诉你的事！我流露的思考，我分享的一部分人生，你的访问即是参与。
+</div>
+
+<div class="img-center">
+<img src="img/1.jpg" alt="图片1">
+</div>
+
+<div class="nav-box">
+    <div class="nav-item">
+        <a href="dream.html">大版之梦1999</a>
+        <div class="sub-text">dream of osaka 1999</div>
+    </div>
+    <div class="nav-item">
+        <a href="music.html">音乐盒</a>
+        <div class="sub-text">music box</div>
+    </div>
+    <div class="nav-item">
+        <a href="link.html">网站推荐</a>
+        <div class="sub-text">website recommendation</div>
+    </div>
+    <div class="nav-item">
+        <a href="message.html">留言板</a>
+        <div class="sub-text">message board</div>
+    </div>
+    <div class="nav-item">
+        <a href="why.html">为什么会有这个网站？</a>
+        <div class="sub-text">why this website?</div>
+    </div>
+    <div class="nav-item">
+        <a href="about.html">关于网站作者</a>
+        <div class="sub-text">about the author</div>
+    </div>
+    <div class="nav-item">
+        <a href="love.html">我爱的人</a>
+        <div class="sub-text">people i love</div>
+    </div>
+    <div class="nav-item">
+        <a href="worst.html">世界上最糟糕的人</a>
+        <div class="sub-text">the worst person in the world</div>
+    </div>
+    <div class="nav-item">
+        <a href="bro.html">bro有话说💀</a>
+        <div class="sub-text">bro has something to say💀</div>
+    </div>
+    <div class="nav-item">
+        <a href="update.html">更新公告</a>
+        <div class="sub-text">update announcement</div>
+    </div>
+</div>
+
+<div class="img-center">
+<img src="img/2.jpg" alt="图片2">
+</div>
+
+<div class="write-box">
+<h3>墓地1</h3>
+<p>Recorded My Thoughts,Hates,Love and shit feelings.And What I Want To Tell You.</p>
+<p>这是我内心的一部分。他们建立了这个网站。我知道，这对你来说并不重要。除了关于他们自己，没人关心这一切。
+</p>
+</div>
+
+<div class="write-box">
+<h3>墓地2</h3>
+<p>这就是我全部想告诉你的。我想说的：我一直喜欢观察，我很高兴能思考我感受到的一切。因为我发现很多人都很麻木。</p>
+<p>我感受不到他们的情绪。我甚至感觉不到他们作为一个独立的个体表现出的差异。我找不到它。</p>
+<p>所以，我希望你在阅读我分享的想法内容后，能重新获得新的情感和想法。</p>
+<p>最后一件事是，丑陋并不坏，死亡和尸体也不是邪恶的。你最终会死的。不要对你的未来太抗拒。在我眼里，你认为不美的东西就是美。我厌倦了假装忘记他们，所以请尽力感受我这样的一个网站的美丽！再见。</p>
+</div>
+
+<div class="thanks">
+特别鸣谢：暴力王 / 所有支持过我的人
+</div>
+
+<div class="footer">© 2026 我的爱 | 无敌草夯王</div>
+
+</body>
+</html>
